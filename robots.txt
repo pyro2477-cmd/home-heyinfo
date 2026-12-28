@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://home.heyinfo.co.kr/sitemap.xml
+
+#DaumWebMasterTool:76cc6b84e8ad3492240425418bd4a5f6a63f4f92be4958e2948d0a9ba62ee6a3:zUJ7VI/RR32PAvbFe+atBQ==
