@@ -1,0 +1,24 @@
+name: hotdeal
+on:
+  workflow_dispatch:
+  schedule:            # 한국 시간 07:52, 11:52, 19:52
+    - cron: "52 22,2,10 * * *"
+permissions:
+  contents: write
+concurrency: hotdeal
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 hotdeal/tools/build.py
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+      - run: |
+          git config user.name hotdeal-bot
+          git config user.email hotdeal-bot@users.noreply.github.com
+          git add hotdeal/index.html hotdeal/history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update hotdeal prices"
+          git pull --rebase origin main && git push
